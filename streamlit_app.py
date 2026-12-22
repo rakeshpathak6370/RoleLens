@@ -1,4 +1,5 @@
 """Streamlit Community Cloud entry point for RoleLens."""
+
 import asyncio
 from io import BytesIO
 
@@ -9,21 +10,6 @@ from reportlab.pdfgen.canvas import Canvas
 from app import extract
 from engine import analyze, roles
 
-SAMPLE = """Aarav Shah
-Backend Developer • aarav@example.com
-
-EDUCATION
-BCA, 2027
-
-PROJECTS
-Event Portal
-Built REST APIs with Python and FastAPI to manage registrations for 250 students.
-Designed SQL queries in PostgreSQL for attendance reports.
-Wrote 18 unit tests using pytest.
-
-SKILLS
-Python, Git, SQL, FastAPI, HTML, CSS, JavaScript"""
-
 
 def read_resume(file):
     if file.size > 5_000_000:
@@ -32,66 +18,90 @@ def read_resume(file):
     return asyncio.run(extract(upload))["text"]
 
 
-def suggestions(report):
-    current = report["current"]
-    tasks = [f"Build and test a small feature using {skill}. Document the result."
-             for skill in current["missing"][:3]]
-    if not tasks:
-        tasks.append("Connect your skills to specific project decisions.")
-    if not report["checks"]["Measurable impact"]:
-        tasks.append("Add a verified result, such as test count or time saved.")
-    if not report["checks"]["Portfolio link"]:
-        tasks.append("Link a project repository with a working example.")
-    questions = [template.format(skill) for skill, template in zip(current["hits"], [
-        "Where did you use {} in a project, and why?",
-        "How did you debug an issue involving {}?",
-        "Which alternative to {} did you consider?"
-    ])]
-    return tasks, questions + ["Walk through a project and explain one trade-off."]
-
-
-def pdf(report):
-    # Only include catalog terms and generated tips, never raw resume excerpts.
-    from textwrap import wrap
-    buf = BytesIO()
-    page = Canvas(buf, pagesize=(595, 842))
-    y = 790
-
-    def line(text, size=11):
-        nonlocal y
-        for part in wrap(text, 78 if size == 11 else 49):
-            if y < 55:
-                page.showPage()
-                y = 790
-            page.setFillColorRGB(0.12, 0.20, 0.42)
-            page.setFont("Helvetica-Bold" if size > 11 else "Helvetica", size)
-            page.drawString(45, y, part)
-            y -= size + 6
-
-    r = report["current"]
-    line("RoleLens  /  Resume review", 19)
-    line(f'{r["name"]}  |  {r["score"]}% skill coverage', 15)
-    line("Matched: " + (", ".join(r["hits"]) or "None"))
-    line("Missing: " + (", ".join(r["missing"]) or "None"))
-    tasks, questions = suggestions(report)
-    for title, rows in [
-        ("Resume checklist", [k + (" - Found" if v else " - Review") for k,v in report["checks"].items()]),
-        ("Role comparison", [f'{x["name"]}  {x["score"]}%' for x in report["ranking"]]),
-        ("Next steps", tasks), ("Interview practice", questions)
-    ]:
-        y -= 10
-        line(title, 14)
-        for row in rows:
-            line(row)
-    line("Keyword coverage does not predict hiring decisions.")
-    page.save()
-    return buf.getvalue()
-
-
 import base64
 from pathlib import Path
 from types import SimpleNamespace
 from app import Input
+
+
+def pdf(report):
+    """One-page summary with no resume text or personal identifiers."""
+    from reportlab.lib.utils import simpleSplit
+
+    buf = BytesIO()
+    page = Canvas(buf, pagesize=(595, 842))
+    page.setTitle("RoleLens | Resume review")
+
+    def text(x, y, label, size=10, bold=False, color="#162646"):
+        page.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+        page.setFillColor(color)
+        page.drawString(x, y, label)
+
+    r = report["current"]
+    page.setFillColor("#162646")
+    page.rect(0, 705, 595, 137, fill=1, stroke=0)
+    text(34, 802, "RoleLens    /    RESUME REVIEW", 11, True, "#b7f980")
+    text(34, 756, r["name"], 23, True, "#ffffff")
+    text(
+        34,
+        732,
+        f'{len(r["hits"])} matched   /   {len(r["missing"])} missing   /   {report["words"]} words',
+        11,
+        False,
+        "#d1dcff",
+    )
+    text(453, 757, str(r["score"]) + "%", 34, True, "#b7f980")
+    text(454, 734, "Skill coverage", 11, False, "#ffffff")
+    text(34, 670, "Role comparison", 15, True)
+    text(345, 670, "Resume checklist", 15, True)
+    for i, row in enumerate(report["ranking"]):
+        y = 644 - i * 17
+        text(34, y, row["name"], 9)
+        text(279, y, str(row["score"]) + "%", 9, True)
+        for length, color in [(100, "#e8edfa"), (row["score"], "#495cd6")]:
+            page.setFillColor(color)
+            page.rect(164, y + 1, length, 5, stroke=0, fill=1)
+    for i, (label, ok) in enumerate(report["checks"].items()):
+        text(345, 644 - i * 22, label)
+        text(
+            505,
+            644 - i * 22,
+            "Found" if ok else "Review",
+            10,
+            True,
+            "#087857" if ok else "#a45207",
+        )
+    text(345, 520, "Missing skills", 13, True)
+    missing = r["missing"]
+    names = ", ".join(missing[:8]) or "All target skills found"
+    if len(missing) > 8:
+        names += f" and {len(missing)-8} more"
+    for i, line in enumerate(simpleSplit(names, "Helvetica", 9, 214)):
+        text(345, 501 - i * 13, line, 9)
+    y = 415
+    for title, items in [
+        ("Practice plan", [k + " - " + v for k, v in report["tasks"]]),
+        ("Interview practice", report["questions"]),
+    ]:
+        text(34, y, title, 15, True)
+        y -= 23
+        for i, item in enumerate(items, 1):
+            text(34, y, str(i).zfill(2), 10, True, "#475acd")
+            for line in simpleSplit(item, "Helvetica", 10, 492):
+                text(60, y, line)
+                y -= 14
+            y -= 7
+        y -= 14
+    text(
+        34,
+        28,
+        "Based on keyword coverage. This score cannot predict a hiring decision.",
+        9,
+        False,
+        "#5b6e8a",
+    )
+    page.save()
+    return buf.getvalue()
 
 
 def handle_request():
@@ -102,7 +112,9 @@ def handle_request():
             if len(req["data"]) > 6666668:
                 raise ValueError("Choose a file under 5 MB.")
             raw = base64.b64decode(req["data"], validate=True)
-            file = SimpleNamespace(size=len(raw), name=req["name"], getvalue=lambda: raw)
+            file = SimpleNamespace(
+                size=len(raw), name=req["name"], getvalue=lambda: raw
+            )
             reply["result"] = {"text": read_resume(file)}
         else:
             fields = Input(**req["data"])
@@ -112,7 +124,9 @@ def handle_request():
     except HTTPException as exc:
         reply["error"] = exc.detail
     except (KeyError, TypeError, ValueError):
-        reply["error"] = "Check your resume text and include supported skills in the job description."
+        reply["error"] = (
+            "Check your resume text and include supported skills in the job description."
+        )
     st.session_state.reply = reply
 
 
@@ -122,7 +136,9 @@ source = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
 css = source.split("<style>")[1].split("</style>")[0].replace("body{", ".studio{")
 html, script = source.split("</style>")[1].split("<script>")
 html = html.replace("Local processing", "Server processing").replace(
-    "No account or API key required", "Processed on the server. Remove personal details first.")
+    "No account or API key required",
+    "Processed on the server. Remove personal details first.",
+)
 css += """
 .studio{display:flow-root;color-scheme:light}
 .grid>*{min-width:0}
@@ -159,8 +175,12 @@ export default function({parentElement, data, setTriggerValue}) {
    })
  }
 """
-js += script.split("async function send")[0].replace("document.getElementById(id)", "root.querySelector('#'+id)")
-js += script[script.index("async function upload"):script.index("$('printBtn').onclick")]
+js += script.split("async function send")[0].replace(
+    "document.getElementById(id)", "root.querySelector('#'+id)"
+)
+js += script[
+    script.index("async function upload") : script.index("$('printBtn').onclick")
+]
 js += """
  $('printBtn').onclick=()=>{
    if(!report)return
@@ -179,7 +199,11 @@ st.html("""<style>
 .stApp{background:#f3f5f9}
 .stMainBlockContainer{padding:3.8rem 0 0;max-width:none}
 </style>""")
-studio = st.components.v2.component("rolelens_studio", html='<div class="studio">'+html+'</div>',
-                                    css=css, js=js)
-studio(key="studio", data={"roles": list(roles), "reply": st.session_state.pop("reply", None)},
-       on_request_change=handle_request)
+studio = st.components.v2.component(
+    "rolelens_studio", html='<div class="studio">' + html + "</div>", css=css, js=js
+)
+studio(
+    key="studio",
+    data={"roles": list(roles), "reply": st.session_state.pop("reply", None)},
+    on_request_change=handle_request,
+)

@@ -1,6 +1,12 @@
 # RoleLens | Resume studio
 
-Compare English technical resumes with six preset roles or a custom job description.
+Compare English technical resumes with 12 preset roles or a custom job description.
+
+## Features
+
+- Review evidence for each skill and compare coverage across 12 roles.
+- Turn gaps into practice tasks and prepare for interviews.
+- Download a one-page Streamlit PDF with role comparisons and next steps. Raw resume lines stay out of the PDF.
 
 ## Streamlit Community Cloud
 

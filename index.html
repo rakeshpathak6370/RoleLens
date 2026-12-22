@@ -6,13 +6,54 @@
 button,select,textarea{font:inherit;color:inherit;border:1px solid #d6deeb;background:white;border-radius:10px;padding:10px 14px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#4964dc;color:#3852c1}button:disabled{opacity:.5}select,textarea{width:100%;margin-top:7px}textarea{resize:vertical;font-size:13px;line-height:1.55;padding:13px}label{display:block;margin-top:18px}.link{color:#455ad7;border:0;padding:5px 0;font-size:13px;background:transparent}.drop{display:block;width:100%;padding:18px 5px;background:#f6f8ff;border:1.5px dashed #a2afea;color:#4052c9;margin:18px 0 10px;overflow-wrap:anywhere}.drop small{display:block;font-weight:400;margin-top:4px}.primary{width:100%;background:#4556d7;color:white;border:none;padding:14px;margin:20px 0 6px}.primary:hover{background:#3444b8;color:white}.center{text-align:center}.score{border-radius:18px;background:radial-gradient(ellipse at 90% 135%,#345b99,transparent 60%),#152442;color:white;display:flex;gap:30px;align-items:center;padding:30px;position:relative;overflow:hidden}.score:after{content:'';position:absolute;right:-105px;top:-75px;border-radius:50%;width:240px;height:240px;box-shadow:0 0 0 1px #ffffff14,0 0 0 20px #ffffff09,0 0 0 40px #ffffff08,0 0 0 60px #ffffff06;pointer-events:none}.dial{width:136px;aspect-ratio:1;flex:none;display:grid;place-items:center;background:conic-gradient(#b7f980 var(--v),#354869 0);border-radius:50%}.dial div{background:#162544;border-radius:50%;width:86%;height:86%;display:grid;align-content:center;text-align:center}.dial b{font-size:36px;letter-spacing:-1.8px;line-height:1.15}.score small,.score p{color:#c8d5ed}.score h2{font-size:26px;margin:6px 0}.tag{font-size:11px;color:#b7f980;font-weight:bold;letter-spacing:1.6px}.score p{margin-bottom:8px}.tabs{gap:24px;margin:14px 0 18px;border-bottom:1px solid #d9e1ed}.tabs button{font-size:14px;background:none;border:none;border-radius:0;padding:12px 0;color:#60718b}.tabs .active{color:#384cca;border-bottom:3px solid}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{font-weight:500;border:none;background:#e5f7f0;color:#11674d;padding:6px 12px;border-radius:8px;font-size:13px}.miss{background:#fff1df;color:#99500a}.group{margin-top:20px}.note{background:#f2f5ff;padding:14px;border-radius:10px;overflow-wrap:anywhere;margin-top:15px;color:#394b77;font-size:13px}.bar{height:8px;border-radius:5px;background:#eef1fa;margin-top:8px}.bar div{background:#5768de;height:100%;border-radius:5px}.line{border-top:1px solid #edf0f6;margin-top:16px;padding-top:14px;overflow-wrap:anywhere}.ok{color:#087857}.warn,#err{color:#a74715}.bottom{margin-top:18px}footer{text-align:center;margin:22px 0;font-size:12px;color:#68758b}#err{margin-top:10px}[hidden]{display:none!important}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.intro{margin:20px 0}.intro p{display:none}h1{font-size:25px}.score{padding:20px;gap:16px}.dial{width:104px}.dial b{font-size:29px}.score h2{font-size:20px}.score p{font-size:13px}.card{padding:18px}.tabs{gap:17px}.tabs button{font-size:13px}.intro button{font-size:12px;padding:9px}.brand{font-size:20px}}
 @media print{body{background:white}aside,.intro,nav,.local,footer,.link{display:none!important}.grid{display:block}.score,.chip,.bar{print-color-adjust:exact}.card,.score{break-inside:avoid;margin:12px 0}header>div{height:45px}main{padding:0}}
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+header>div{height:64px}
+main,header>div{max-width:1290px}
+.intro{margin:25px 0 22px}
+.intro p{margin-top:3px}
+.card{box-shadow:0 4px 16px #11265105;border-color:#e0e6f0}
+.grid>*{min-width:0}
+.brand svg{width:32px;height:32px}
+.score{background:linear-gradient(110deg,#101f39 15%,#182e56 70%,#264581);isolation:isolate}
+.score:after{display:none}
+.wave{pointer-events:none;position:absolute;right:0;bottom:0;width:38%;height:100%;z-index:-1;opacity:.52}
+.score h2{letter-spacing:-.8px}.dial div{background:#122443}
+#help{margin-left:auto;color:#405477}
+#guide{border:0;border-radius:18px;padding:24px;max-width:min(440px,90%);color:#182640;background:white;box-shadow:0 16px 50px #10284e33}
+#guide::backdrop{background:#0a173977}
+#guide p{margin:14px 0}
+#guide button{padding:5px 10px}
+#drop{display:grid;justify-items:center;padding:14px;background:#f7f8ff}
+#drop svg{margin-bottom:6px}
+#drop:hover,#drop.over{background:#eef1ff;border-color:#4052c9}
+#run{box-shadow:0 3px 6px #3548ce22}
+#run:disabled{cursor:wait}
+#run:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8796ff;outline-offset:2px}
+#result .chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #199779}
+.note{border-left:3px solid #7583ea;line-height:1.65}
+.chip{padding:6px 10px}
+.tabs button{display:flex;align-items:center;gap:7px}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.summary b{color:#3d4ec8}
+.badge{font-size:11px;font-weight:700;letter-spacing:.6px;color:#4052bd;background:#eef1ff;border-radius:6px;padding:5px 9px}
+#clear,#demo{min-height:32px}
+#demo:hover,#clear:hover{text-decoration:underline}
+.checkrow{display:flex;justify-content:space-between;padding-top:12px}
+.icon{vertical-align:middle;margin-right:5px}
+@media(max-width:600px){.local,.tabs svg{display:none}.tabs{justify-content:space-between;gap:6px}.tabs button{font-size:12px}.intro h1{font-size:23px}.wave{opacity:.22}.score h2{overflow-wrap:anywhere}.brand{font-size:19px}.summary{flex-wrap:wrap}.card{padding:16px}#help{font-size:12px}.grid{gap:16px}.score{gap:13px}}
+@media print{#help,#guide{display:none}}
 </style>
-<header><div><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#4556d7"/><g fill="none" stroke-width="3"><circle cx="16" cy="16" r="8" stroke="white"/><path d="M22 22L28 28" stroke="white"/><path d="M12 16l3 3 5-6" stroke="#b7f980"/></g></svg>RoleLens</div><span class="local">Local processing</span></div></header>
+<header><div><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#4556d7"/><g fill="none" stroke-width="3"><circle cx="16" cy="16" r="8" stroke="white"/><path d="M22 22L28 28" stroke="white"/><path d="M12 16l3 3 5-6" stroke="#b7f980"/></g></svg>RoleLens</div><button class="link" id="help">How scoring works</button><span class="local">Local processing</span></div></header>
+<dialog id="guide" aria-labelledby="guide-title"><div class="row"><h2 id="guide-title">How scoring works</h2><button id="close" aria-label="Close">×</button></div>
+<p>RoleLens counts each target skill once. If your resume mentions 7 of 10 listed skills, your coverage is 70%.</p>
+<p>Custom jobs count only recognized skills. A mention does not prove experience. Review the highlighted evidence before editing your resume.</p>
+<p>TF-IDF ranks relevant lines separately. Your score is not a prediction of hiring success.</p></dialog>
 <main>
-<div class="row intro"><div><h1>Resume studio</h1><p>See which skills stand out and where to improve.</p></div><button id="printBtn">↓ &nbsp; Save PDF</button></div>
+<div class="row intro"><div><h1>Resume studio</h1><p>Compare your skills with 12 technical roles or paste a job description.</p></div><button id="printBtn"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save PDF</button></div>
 <div class="grid">
 <aside class="card"><div class="row"><h2>Your resume</h2><button class="link" id="demo">Load sample</button></div>
-<input hidden type="file" id="file" accept=".txt,.pdf,.docx"><button class="drop" id="drop">↑ &nbsp; Upload or drop resume<small>PDF, DOCX or TXT · Up to 5 MB</small></button>
+<input hidden type="file" id="file" accept=".txt,.pdf,.docx"><button class="drop" id="drop"><svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Upload or drop resume<small>PDF, DOCX or TXT · Up to 5 MB</small></button>
 <div class="row"><label for="cv" style="margin:0">Resume text</label><button id="clear" class="link">Clear</button></div>
 <textarea rows="9" id="cv" maxlength="40000" placeholder="Paste your resume here or upload it above."></textarea>
 <div class="row"><small id="count"></small><small>Editable preview</small></div>
@@ -25,7 +66,16 @@ button,select,textarea{font:inherit;color:inherit;border:1px solid #d6deeb;backg
 const $=id=>document.getElementById(id),cv=$('cv'),jd=$('jd'),role=$('role'),out=$('result')
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let sample=false,report=null,tab=0,revision=0
+$('help').onclick=()=>$('guide').showModal()
+$('close').onclick=()=>$('guide').close()
+$('drop').ondragenter=()=>$('drop').classList.add('over')
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+function busy(value){
+ $('run').disabled=value
+ $('run').textContent=value?'Analyzing…':'Analyze resume  →'
+}
 function dirty(){
+ busy(false)
  revision++;report=null;sample=false;$('printBtn').disabled=true;$('err').textContent=''
  $('count').textContent=(cv.value.trim().match(/\S+/g)||[]).length+' words'
  jd.hidden=role.value!='Custom job'
@@ -35,7 +85,7 @@ for(let el of [cv,jd,role])el.oninput=dirty
 $('clear').onclick=()=>{cv.value=jd.value='';dirty();cv.focus()}
 $('drop').onclick=()=>$('file').click()
 $('drop').ondragover=e=>e.preventDefault()
-$('drop').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');upload(e.dataTransfer.files[0])}
 $('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
 async function send(path,body,headers={}){
  let r=await fetch('/'+path,{method:'POST',body,headers}),data=await r.json()
@@ -53,7 +103,7 @@ async function upload(f){
  }catch(e){if(id===revision)$('err').textContent=e.message}
 }
 async function review(scroll=true){
- let id=++revision
+ let id=++revision;busy(true)
  $('err').textContent=''
  try{
  let data=await send('review',JSON.stringify({cv:cv.value,jd:jd.value,role:role.value}),{'Content-Type':'application/json'})
@@ -61,6 +111,7 @@ async function review(scroll=true){
  report=data;tab=0;render();$('printBtn').disabled=false
  if(scroll&&innerWidth<=850)out.scrollIntoView({behavior:'smooth'})
  }catch(e){if(id===revision)$('err').textContent=e.message}
+ finally{if(id===revision)busy(false)}
 }
 $('run').onclick=()=>review()
 function loadDemo(){
@@ -79,20 +130,22 @@ function render(printing=false){
  (h.length?'<div class="note" id="quote"></div>':'')+group('Missing',m.map(x=>'<span class="chip miss">+ &nbsp;'+esc(x)+'</span>'))+
  '<div class="line"><small>Each target skill counts once. '+(r.name=='Custom job'?'Only recognized terms in your job description count.':'Presets use a fixed list of skills.')+'</small></div>')+
  card('Resume checklist',Object.entries(checks).map(([x,y])=>'<div class="line row">'+x+'<b class="'+(y?'ok':'warn')+'">'+(y?'✓ Found':'Review')+'</b></div>').join(''))
- const roles=card('Compare roles','<p>Ranked by the share of preset skills found.</p>'+ranking.map((a,i)=>'<div class="group"><div class="row"><b>'+a.name+'</b><span>'+a.score+'%</span></div><div class="bar"><div style="width:'+a.score+'%"></div></div><div class="row"><small>'+a.hits.length+' of '+(a.hits.length+a.missing.length)+' skills</small><button class="link" data-role="'+i+'">Review →</button></div></div>').join(''))
- const plan=card('Next steps',(m.length?m.slice(0,3).map(x=>item('Practice '+x,'Build a small feature using '+x+'. Document what you implemented, how you tested it and the result. Add it only after completing the work.')).join(''):item('Show depth','Connect each matched skill to a specific project decision.'))+
- (!checks['Measurable impact']?item('Quantify a result','Include a verified count, duration or performance improvement in a project bullet.'):'')+
- (!checks['Portfolio link']?item('Share your work','Include a link to a project repository with setup instructions and a working example.'):''))
- +card('Interview practice',[...h.slice(0,3).map((x,i)=>item(x,['Where did you use '+x+' in a project, and why?','Describe a bug you encountered with '+x+'. How did you isolate it?','What alternative to '+x+' did you consider?'][i])),item('Project walkthrough','Explain your data flow, a difficult decision and one improvement you would make.')].join(''))
+
+ const roles=card('Compare roles','<p>Ranked by the percentage of target skills found. Select a role for a full review.</p>'+ranking.map((a,i)=>
+ '<div class="line"><div class="row"><b>'+a.name+'</b><b>'+a.score+'%</b></div><div class="bar"><div style="width:'+a.score+'%"></div></div><div class="row"><small>'+a.hits.length+' of '+(a.hits.length+a.missing.length)+' skills</small><button class="link" data-role="'+i+'">Review →</button></div><small>'+(a.missing.length?'Missing: '+a.missing.join(', '):'All listed skills found')+'</small></div>').join(''))
+ const plan=card('Practice plan','<p>Use these tasks to build evidence. Add only work you have completed.</p>'+report.tasks.map(([title,body])=>item(title,body)).join(''))
+ +card('Interview practice',report.questions.map((q,i)=>item('Question '+(i+1),q)).join(''))
+ const icons=['<svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>', '<svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7m7 7V4m7 16V9"/></svg>', '<svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9"/></svg>']
+ const wave='<svg class="wave" viewBox="0 0 260 200" preserveAspectRatio="none" fill="none" aria-hidden="true">'+Array.from({length:30},(_,i)=>'<path d="M0 '+(230+i*2)+' C110 '+(174-i*6)+' 140 '+(290-i*7)+' 280 '+(82-i*4)+'" stroke="hsl('+(211-i)+',92%,74%)" stroke-width=".8"/>').join('')+'</svg>'
  const lines=card('Relevant resume lines','<p>Ranked by TF-IDF similarity to the target text.</p>'+(excerpts.map((x,i)=>item('0'+(i+1),x)).join('')||'<p>No shared terms found.</p>'))
- out.innerHTML='<div class="score"><div class="dial" style="--v:'+s+'%"><div><b>'+s+'%</b><small>Skill match</small></div></div><div><span class="tag">'+(sample?'SAMPLE REVIEW':'RESUME REVIEW')+'</span><h2>'+r.name+'</h2><p>'+h.length+' of '+(h.length+m.length)+' target skills found</p><small>'+words+' words &nbsp; / &nbsp; '+m.length+' skill gaps</small></div></div>'+
- '<nav class="tabs">'+['Overview','Compare roles','Action plan'].map((x,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'active':'')+'">'+x+'</button>').join('')+'</nav>'+
+ out.innerHTML='<div class="score">'+wave+'<div class="dial" style="--v:'+s+'%"><div><b>'+s+'%</b><small>Skill match</small></div></div><div><span class="tag">'+(sample?'SAMPLE REVIEW':'RESUME REVIEW')+'</span><h2>'+r.name+'</h2><p>'+h.length+' of '+(h.length+m.length)+' target skills found</p><small>'+words+' words &nbsp; / &nbsp; '+m.length+' skill gaps</small></div></div>'+
+ '<nav class="tabs">'+['Overview','Compare roles','Action plan'].map((x,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'active':'')+'">'+icons[i]+x+'</button>').join('')+'</nav>'+
  (printing?skills+lines+roles+plan:[skills+lines,roles,plan][tab])
- function quote(i){$('quote').textContent=h[i]+' • '+evidence[h[i]]}
+ function quote(i){out.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.i)===Number(i))));$('quote').textContent=h[i]+' • '+evidence[h[i]]}
  if($('quote'))quote(0)
  out.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>quote(b.dataset.i))
  out.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render()})
- out.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role.value=ranking[b.dataset.role].name;jd.hidden=true;review()})
+ out.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role.value=ranking[b.dataset.role].name;jd.hidden=true;review();out.scrollIntoView({block:'start'})})
 }
 $('printBtn').onclick=()=>{render(true);window.print();render()}
 dirty()
