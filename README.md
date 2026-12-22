@@ -1,6 +1,14 @@
 # RoleLens | Resume studio
 
-A local Python web app for comparing English technical resumes with job requirements.
+Compare English technical resumes with six preset roles or a custom job description.
+
+## Streamlit Community Cloud
+
+[Deploy RoleLens](https://share.streamlit.io/deploy?repository=rakeshpathak6370%2FRoleLens&branch=main&mainModule=streamlit_app.py) or select repository `rakeshpathak6370/RoleLens`, branch `main` and entry point `streamlit_app.py` in Community Cloud. Use Python 3.12. No API keys required.
+
+For a local Streamlit session, run `python -m pip install -r requirements.txt` and then `python -m streamlit run streamlit_app.py`. Hosted files and text are processed on the server. Try the sample or remove personal details before uploading. The downloadable summary excludes raw excerpts.
+
+The instructions below cover the original FastAPI interface.
 
 ## Windows setup
 
