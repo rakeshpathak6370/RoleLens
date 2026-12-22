@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoleLens • Resume studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#182640;font:14px/1.5 Arial,sans-serif}main,header>div{max-width:1240px;margin:auto;padding:0 4%}header{background:white;border-bottom:1px solid #dfe5ef}header>div,.row,.brand,nav{display:flex;align-items:center;gap:12px}.row,header>div{justify-content:space-between}header>div{height:72px}.brand{font-size:23px;font-weight:800;letter-spacing:-1px;gap:9px}.local{color:#397369;font-size:13px}.local:before{content:'●';color:#20ae85;margin-right:7px}h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:-1.4px}h2{font-size:18px;letter-spacing:-.45px}h3,label{font-size:14px;font-weight:bold}p,small,.muted{color:#60718b}small{font-size:12px}.intro{margin:32px 0 24px}.grid{display:grid;grid-template-columns:36% 1fr;gap:24px;align-items:start}.card{background:white;border-radius:18px;border:1px solid #dfe5ee;padding:24px;box-shadow:0 4px 12px #132b5104}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #d6deeb;background:white;border-radius:10px;padding:10px 14px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#4964dc;color:#3852c1}button:disabled{opacity:.5}select,textarea{width:100%;margin-top:7px}textarea{resize:vertical;font-size:13px;line-height:1.55;padding:13px}label{display:block;margin-top:18px}.link{color:#455ad7;border:0;padding:5px 0;font-size:13px;background:transparent}.drop{display:block;width:100%;padding:18px 5px;background:#f6f8ff;border:1.5px dashed #a2afea;color:#4052c9;margin:18px 0 10px;overflow-wrap:anywhere}.drop small{display:block;font-weight:400;margin-top:4px}.primary{width:100%;background:#4556d7;color:white;border:none;padding:14px;margin:20px 0 6px}.primary:hover{background:#3444b8;color:white}.center{text-align:center}.score{border-radius:18px;background:radial-gradient(ellipse at 90% 135%,#345b99,transparent 60%),#152442;color:white;display:flex;gap:30px;align-items:center;padding:30px;position:relative;overflow:hidden}.score:after{content:'';position:absolute;right:-105px;top:-75px;border-radius:50%;width:240px;height:240px;box-shadow:0 0 0 1px #ffffff14,0 0 0 20px #ffffff09,0 0 0 40px #ffffff08,0 0 0 60px #ffffff06;pointer-events:none}.dial{width:136px;aspect-ratio:1;flex:none;display:grid;place-items:center;background:conic-gradient(#b7f980 var(--v),#354869 0);border-radius:50%}.dial div{background:#162544;border-radius:50%;width:86%;height:86%;display:grid;align-content:center;text-align:center}.dial b{font-size:36px;letter-spacing:-1.8px;line-height:1.15}.score small,.score p{color:#c8d5ed}.score h2{font-size:26px;margin:6px 0}.tag{font-size:11px;color:#b7f980;font-weight:bold;letter-spacing:1.6px}.score p{margin-bottom:8px}.tabs{gap:24px;margin:14px 0 18px;border-bottom:1px solid #d9e1ed}.tabs button{font-size:14px;background:none;border:none;border-radius:0;padding:12px 0;color:#60718b}.tabs .active{color:#384cca;border-bottom:3px solid}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{font-weight:500;border:none;background:#e5f7f0;color:#11674d;padding:6px 12px;border-radius:8px;font-size:13px}.miss{background:#fff1df;color:#99500a}.group{margin-top:20px}.note{background:#f2f5ff;padding:14px;border-radius:10px;overflow-wrap:anywhere;margin-top:15px;color:#394b77;font-size:13px}.bar{height:8px;border-radius:5px;background:#eef1fa;margin-top:8px}.bar div{background:#5768de;height:100%;border-radius:5px}.line{border-top:1px solid #edf0f6;margin-top:16px;padding-top:14px;overflow-wrap:anywhere}.ok{color:#087857}.warn,#err{color:#a74715}.bottom{margin-top:18px}footer{text-align:center;margin:22px 0;font-size:12px;color:#68758b}#err{margin-top:10px}[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.intro{margin:20px 0}.intro p{display:none}h1{font-size:25px}.score{padding:20px;gap:16px}.dial{width:104px}.dial b{font-size:29px}.score h2{font-size:20px}.score p{font-size:13px}.card{padding:18px}.tabs{gap:17px}.tabs button{font-size:13px}.intro button{font-size:12px;padding:9px}.brand{font-size:20px}}
+@media print{body{background:white}aside,.intro,nav,.local,footer,.link{display:none!important}.grid{display:block}.score,.chip,.bar{print-color-adjust:exact}.card,.score{break-inside:avoid;margin:12px 0}header>div{height:45px}main{padding:0}}
+</style>
+<header><div><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#4556d7"/><g fill="none" stroke-width="3"><circle cx="16" cy="16" r="8" stroke="white"/><path d="M22 22L28 28" stroke="white"/><path d="M12 16l3 3 5-6" stroke="#b7f980"/></g></svg>RoleLens</div><span class="local">Local processing</span></div></header>
+<main>
+<div class="row intro"><div><h1>Resume studio</h1><p>See which skills stand out and where to improve.</p></div><button id="printBtn">↓ &nbsp; Save PDF</button></div>
+<div class="grid">
+<aside class="card"><div class="row"><h2>Your resume</h2><button class="link" id="demo">Load sample</button></div>
+<input hidden type="file" id="file" accept=".txt,.pdf,.docx"><button class="drop" id="drop">↑ &nbsp; Upload or drop resume<small>PDF, DOCX or TXT · Up to 5 MB</small></button>
+<div class="row"><label for="cv" style="margin:0">Resume text</label><button id="clear" class="link">Clear</button></div>
+<textarea rows="9" id="cv" maxlength="40000" placeholder="Paste your resume here or upload it above."></textarea>
+<div class="row"><small id="count"></small><small>Editable preview</small></div>
+<label for="role">Target role</label><select id="role"></select>
+<textarea id="jd" rows="5" hidden maxlength="12000" aria-label="Job description" placeholder="Paste a job description with the required skills"></textarea>
+<button class="primary" id="run">Analyze resume &nbsp; →</button><div class="center"><small>No account or API key required</small></div><div id="err" role="alert"></div></aside>
+<section id="result" aria-live="polite"></section></div>
+<footer>Skill coverage measures keyword matches in a curated list. It cannot predict hiring decisions.</footer></main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),jd=$('jd'),role=$('role'),out=$('result')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let sample=false,report=null,tab=0,revision=0
+function dirty(){
+ revision++;report=null;sample=false;$('printBtn').disabled=true;$('err').textContent=''
+ $('count').textContent=(cv.value.trim().match(/\S+/g)||[]).length+' words'
+ jd.hidden=role.value!='Custom job'
+ out.innerHTML='<div class="card"><h2>Ready for a new review</h2><p>Add your resume, choose a target and click Analyze resume.</p></div>'
+}
+for(let el of [cv,jd,role])el.oninput=dirty
+$('clear').onclick=()=>{cv.value=jd.value='';dirty();cv.focus()}
+$('drop').onclick=()=>$('file').click()
+$('drop').ondragover=e=>e.preventDefault()
+$('drop').ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
+$('file').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
+async function send(path,body,headers={}){
+ let r=await fetch('/'+path,{method:'POST',body,headers}),data=await r.json()
+ if(!r.ok)throw Error(typeof data.detail=='string'?data.detail:'Check the input length.')
+ return data
+}
+async function upload(f){
+ if(!f)return
+ cv.value='';dirty();let id=revision
+ try{
+ if(f.size>5000000)throw Error('Choose a file under 5 MB.')
+ let form=new FormData();form.append('file',f);$('err').textContent='Reading file…'
+ let data=await send('extract',form)
+ if(id===revision){cv.value=data.text;dirty()}
+ }catch(e){if(id===revision)$('err').textContent=e.message}
+}
+async function review(scroll=true){
+ let id=++revision
+ $('err').textContent=''
+ try{
+ let data=await send('review',JSON.stringify({cv:cv.value,jd:jd.value,role:role.value}),{'Content-Type':'application/json'})
+ if(id!==revision)return
+ report=data;tab=0;render();$('printBtn').disabled=false
+ if(scroll&&innerWidth<=850)out.scrollIntoView({behavior:'smooth'})
+ }catch(e){if(id===revision)$('err').textContent=e.message}
+}
+$('run').onclick=()=>review()
+function loadDemo(){
+ role.selectedIndex=0;jd.value=''
+ cv.value='Aarav Shah\nBackend Developer • aarav@example.com\n\nEDUCATION\nBCA, 2027\n\nPROJECTS\nEvent Portal\nBuilt REST APIs with Python and FastAPI to manage registrations for 250 students.\nDesigned SQL queries in PostgreSQL for attendance reports.\nWrote 18 unit tests using pytest.\n\nSKILLS\nPython, Git, SQL, FastAPI, HTML, CSS, JavaScript'
+ dirty();sample=true;review(false)
+}
+$('demo').onclick=loadDemo
+function render(printing=false){
+ const {current:r,ranking,evidence,checks,excerpts,words}=report
+ const {hits:h,missing:m,score:s}=r
+ const card=(title,body)=>'<div class="card bottom"><h2>'+title+'</h2>'+body+'</div>'
+ const group=(title,items)=>'<div class="group"><h3>'+title+' · '+items.length+'</h3><div class="chips">'+(items.join('')||'<small>None</small>')+'</div></div>'
+ const item=(title,body)=>'<div class="line"><b>'+esc(title)+'</b><p>'+esc(body)+'</p></div>'
+ const skills=card('Skill breakdown',group('Matched',h.map((x,i)=>'<button class="chip" data-i="'+i+'">✓ &nbsp;'+esc(x)+'</button>'))+
+ (h.length?'<div class="note" id="quote"></div>':'')+group('Missing',m.map(x=>'<span class="chip miss">+ &nbsp;'+esc(x)+'</span>'))+
+ '<div class="line"><small>Each target skill counts once. '+(r.name=='Custom job'?'Only recognized terms in your job description count.':'Presets use a fixed list of skills.')+'</small></div>')+
+ card('Resume checklist',Object.entries(checks).map(([x,y])=>'<div class="line row">'+x+'<b class="'+(y?'ok':'warn')+'">'+(y?'✓ Found':'Review')+'</b></div>').join(''))
+ const roles=card('Compare roles','<p>Ranked by the share of preset skills found.</p>'+ranking.map((a,i)=>'<div class="group"><div class="row"><b>'+a.name+'</b><span>'+a.score+'%</span></div><div class="bar"><div style="width:'+a.score+'%"></div></div><div class="row"><small>'+a.hits.length+' of '+(a.hits.length+a.missing.length)+' skills</small><button class="link" data-role="'+i+'">Review →</button></div></div>').join(''))
+ const plan=card('Next steps',(m.length?m.slice(0,3).map(x=>item('Practice '+x,'Build a small feature using '+x+'. Document what you implemented, how you tested it and the result. Add it only after completing the work.')).join(''):item('Show depth','Connect each matched skill to a specific project decision.'))+
+ (!checks['Measurable impact']?item('Quantify a result','Include a verified count, duration or performance improvement in a project bullet.'):'')+
+ (!checks['Portfolio link']?item('Share your work','Include a link to a project repository with setup instructions and a working example.'):''))
+ +card('Interview practice',[...h.slice(0,3).map((x,i)=>item(x,['Where did you use '+x+' in a project, and why?','Describe a bug you encountered with '+x+'. How did you isolate it?','What alternative to '+x+' did you consider?'][i])),item('Project walkthrough','Explain your data flow, a difficult decision and one improvement you would make.')].join(''))
+ const lines=card('Relevant resume lines','<p>Ranked by TF-IDF similarity to the target text.</p>'+(excerpts.map((x,i)=>item('0'+(i+1),x)).join('')||'<p>No shared terms found.</p>'))
+ out.innerHTML='<div class="score"><div class="dial" style="--v:'+s+'%"><div><b>'+s+'%</b><small>Skill match</small></div></div><div><span class="tag">'+(sample?'SAMPLE REVIEW':'RESUME REVIEW')+'</span><h2>'+r.name+'</h2><p>'+h.length+' of '+(h.length+m.length)+' target skills found</p><small>'+words+' words &nbsp; / &nbsp; '+m.length+' skill gaps</small></div></div>'+
+ '<nav class="tabs">'+['Overview','Compare roles','Action plan'].map((x,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'active':'')+'">'+x+'</button>').join('')+'</nav>'+
+ (printing?skills+lines+roles+plan:[skills+lines,roles,plan][tab])
+ function quote(i){$('quote').textContent=h[i]+' • '+evidence[h[i]]}
+ if($('quote'))quote(0)
+ out.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>quote(b.dataset.i))
+ out.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;render()})
+ out.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{role.value=ranking[b.dataset.role].name;jd.hidden=true;review()})
+}
+$('printBtn').onclick=()=>{render(true);window.print();render()}
+dirty()
+fetch('/roles').then(r=>r.json()).then(data=>{for(let n of [...Object.keys(data),'Custom job'])role.add(new Option(n,n));loadDemo()}).catch(()=>$('err').textContent='Start the Python server with START.bat, then open http://127.0.0.1:8765')
+</script></html>
