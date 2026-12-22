@@ -88,94 +88,98 @@ def pdf(report):
     return buf.getvalue()
 
 
-def main():
-    st.set_page_config(page_title="RoleLens | Resume studio", page_icon="🔎", layout="wide")
-    s = st.session_state
-    s.setdefault("cv", SAMPLE)
-    s.setdefault("version", 0)
-    s.setdefault("role", next(iter(roles)))
-    s.setdefault("report", analyze(SAMPLE, "", next(iter(roles))))
-
-    def invalidate():
-        s.report = None
-
-    def reset(sample):
-        s.version += 1
-        s.cv = SAMPLE if sample else ""
-        s.role = next(iter(roles))
-        s.jd = ""
-        s.report = analyze(SAMPLE, "", s.role) if sample else None
-
-    def load():
-        file = s.get(f"file{s.version}")
-        invalidate()
-        s.cv = ""
-        if file:
-            try:
-                s.cv = read_resume(file)
-            except (HTTPException, ValueError) as exc:
-                st.error(getattr(exc, "detail", str(exc)))
-
-    st.title("RoleLens")
-    st.caption("Compare your resume with six technical roles or a custom job description.")
-    left, right = st.columns([2, 3], gap="large")
-    with left:
-        st.subheader("Your resume")
-        a, b = st.columns(2)
-        a.button("Load sample", on_click=reset, args=(True,))
-        b.button("Clear", on_click=reset, args=(False,))
-        st.caption("Uploaded files and text are processed on the server. Remove personal details first.")
-        st.file_uploader("PDF, DOCX or TXT · 5 MB max", type=["pdf","docx","txt"],
-                         key=f"file{s.version}", on_change=load)
-        st.text_area("Resume text", key="cv", height=215, max_chars=40000, on_change=invalidate)
-        st.selectbox("Target role", [*roles, "Custom job"], key="role", on_change=invalidate)
-        if s.role == "Custom job":
-            st.text_area("Job description", key="jd", max_chars=12000, on_change=invalidate)
-        if st.button("Analyze resume", type="primary"):
-            try:
-                s.report = analyze(s.cv, s.get("jd", ""), s.role)
-            except ValueError as exc:
-                invalidate()
-                st.error(str(exc))
-    with right:
-        result = s.report
-        if not result:
-            st.info("Check your resume text, choose a role and click Analyze resume.")
-            return
-        r = result["current"]
-        st.subheader(r["name"])
-        if s.cv == SAMPLE:
-            st.caption("Sample resume")
-        a, b, c = st.columns(3)
-        a.metric("Skill match", f'{r["score"]}%')
-        b.metric("Skills found", len(r["hits"]))
-        c.metric("Skill gaps", len(r["missing"]))
-        st.progress(r["score"])
-        st.caption("Each recognized target skill counts once. This score cannot predict hiring decisions.")
-        overview, compare, plan = st.tabs(["Overview", "Compare roles", "Action plan"])
-        with overview:
-            st.success("Matched · " + (", ".join(r["hits"]) or "None"))
-            if r["missing"]:
-                st.warning("Missing · " + ", ".join(r["missing"]))
-            if r["hits"]:
-                skill = st.selectbox("Find evidence in your resume", r["hits"])
-                st.text(result["evidence"][skill])
-            st.markdown("#### Resume checklist")
-            for label, found in result["checks"].items():
-                st.write(("✓ Found · " if found else "Review · ") + label)
-            st.markdown("#### Relevant resume lines")
-            for excerpt in result["excerpts"] or ["No shared terms found."]:
-                st.text(excerpt)
-        with compare:
-            for row in result["ranking"]:
-                st.progress(row["score"], text=f'{row["name"]} · {row["score"]}%')
-        with plan:
-            for title, steps in zip(["Next steps", "Interview practice"], suggestions(result)):
-                st.markdown("#### " + title)
-                for step in steps:
-                    st.write("• " + step)
-        st.download_button("Download PDF summary", pdf(result), "RoleLens.pdf", "application/pdf")
+import base64
+from pathlib import Path
+from types import SimpleNamespace
+from app import Input
 
 
-if __name__ == "__main__":
-    main()
+def handle_request():
+    req = st.session_state.studio.request
+    reply = {"id": req["id"]}
+    try:
+        if req["path"] == "extract":
+            if len(req["data"]) > 6666668:
+                raise ValueError("Choose a file under 5 MB.")
+            raw = base64.b64decode(req["data"], validate=True)
+            file = SimpleNamespace(size=len(raw), name=req["name"], getvalue=lambda: raw)
+            reply["result"] = {"text": read_resume(file)}
+        else:
+            fields = Input(**req["data"])
+            result = analyze(fields.cv, fields.jd, fields.role)
+            result["pdf"] = base64.b64encode(pdf(result)).decode("ascii")
+            reply["result"] = result
+    except HTTPException as exc:
+        reply["error"] = exc.detail
+    except (KeyError, TypeError, ValueError):
+        reply["error"] = "Check your resume text and include supported skills in the job description."
+    st.session_state.reply = reply
+
+
+# Reuse the original layout and event handlers. Replace the local HTTP
+# transport with Streamlit component events, keeping uploads in memory.
+source = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+css = source.split("<style>")[1].split("</style>")[0].replace("body{", ".studio{")
+html, script = source.split("</style>")[1].split("<script>")
+html = html.replace("Local processing", "Server processing").replace(
+    "No account or API key required", "Processed on the server. Remove personal details first.")
+css += """
+.studio{display:flow-root;color-scheme:light}
+.grid>*{min-width:0}
+@media(max-width:480px){.score{padding:14px;gap:10px}.dial{width:86px}.dial b{font-size:25px}.score h2{font-size:17px}.tag{font-size:9px}}
+"""
+js = """
+export default function({parentElement, data, setTriggerValue}) {
+ const root = parentElement.querySelector('.studio')
+ if(root.receive){root.receive(data.reply);return}
+ let pending
+ root.receive = msg => {
+   if(!pending || msg?.id !== pending.id)return
+   let request=pending;pending=null
+   clearTimeout(request.timer)
+   if(msg.error)request.reject(Error(msg.error))
+   else request.resolve(msg.result)
+ }
+ async function send(path,body){
+   let req={path,id:crypto.randomUUID()}
+   if(path==='extract'){
+     let f=body.get('file')
+     req.name=f.name
+     req.data=await new Promise((resolve,reject)=>{
+       let reader=new FileReader()
+       reader.onload=()=>resolve(reader.result.split(',')[1])
+       reader.onerror=()=>reject(Error('Could not read file.'))
+       reader.readAsDataURL(f)
+     })
+   }else req.data=JSON.parse(body)
+   return new Promise((resolve,reject)=>{
+     if(pending){clearTimeout(pending.timer);pending.reject(Error('Request replaced.'))}
+     pending={id:req.id,resolve,reject,timer:setTimeout(()=>reject(Error('Please retry.')),45000)}
+     setTriggerValue('request',req)
+   })
+ }
+"""
+js += script.split("async function send")[0].replace("document.getElementById(id)", "root.querySelector('#'+id)")
+js += script[script.index("async function upload"):script.index("$('printBtn').onclick")]
+js += """
+ $('printBtn').onclick=()=>{
+   if(!report)return
+   const a=document.createElement('a')
+   a.href='data:application/pdf;base64,'+report.pdf
+   a.download='RoleLens.pdf'
+   a.click()
+ }
+ for(const name of [...data.roles,'Custom job'])role.add(new Option(name,name))
+ loadDemo()
+}
+"""
+
+st.set_page_config(page_title="RoleLens | Resume studio", page_icon="🔎", layout="wide")
+st.html("""<style>
+.stApp{background:#f3f5f9}
+.stMainBlockContainer{padding:3.8rem 0 0;max-width:none}
+</style>""")
+studio = st.components.v2.component("rolelens_studio", html='<div class="studio">'+html+'</div>',
+                                    css=css, js=js)
+studio(key="studio", data={"roles": list(roles), "reply": st.session_state.pop("reply", None)},
+       on_request_change=handle_request)
